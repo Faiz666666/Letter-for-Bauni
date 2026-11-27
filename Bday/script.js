@@ -1,24 +1,17 @@
-// =====================================
-// PERSONAL CONTENT  (edit freely)
-// =====================================
-const PREVIEW_MODE = false;               // set false when you deploy
+const PREVIEW_MODE = false;
 const UNLOCK_AT = new Date('2026-12-02T00:00:00+05:30');
 
 const LETTER = "Happy birthday meri pyari si behn ki lodi aur merko ni pata me kya likhu but me likh rha hu kyuki me tere se boht pyar krta hu aur tu bss meri h or meri hi rehna baaki sab me sambhaal lunga mommy jiiii I love you soo much meri kuchupuchu me tere se kitna pyar krta hu bc merko khud ni pata merko bss itna pata h me boht zyada hi krta hu or humesha bss tere saath rehna chahta hu kuch bhi hojaye fir kyuki tu tu h yrr tu mera sab kuch h tu meri jaan h mera baccha h loml h meri detective kuchupuchu h, merko ni pata me or kya likhu bss yaad rakhna ki I LOVE YOU SO MUCH AND YOU ARE MY BABY";
 
 const reasons = [  // "Things I love about you" cards. Add more freely.
-  {t:'YOUR LAUGH', d:'[WRITE SOMETHING HERE]'},
-  {t:'YOUR RANDOMNESS', d:'[WRITE SOMETHING HERE]'},
-  {t:'THE WAY YOU ARE', d:'[WRITE SOMETHING HERE]'},
-  {t:'THE LITTLE THINGS', d:'[WRITE SOMETHING HERE]'},
-  {t:'MY BAUNI', d:'[WRITE SOMETHING HERE]'},
-  {t:'MY NOOR SE BHARA TAARA', d:'[WRITE SOMETHING HERE]'},
-  {t:'MY DETECTIVE KUCHUPUCHU', d:'[WRITE SOMETHING HERE]'},
+  {t:'YOUR LAUGH', d:"Tujhe kabhi haste hue nhi dekha but suna h or tu boht achi lagti h haste hue toh plzz hasti rahiyo humesha"},
+  {t:'YOUR RANDOMNESS', d:"Jab tu koi bhi random reel merko bhejti h i love that so much(For ex: Sheru bhai, ek gunah or sahi)"},
+  {t:'THE WAY YOU ARE', d:"You are just perfect, or kuch bolne ki zarurat nhi h"},
+  {t:'THE LITTLE THINGS', d:"When u give me pucchi's without asking, when you say i love you.......etc"},
+  {t:'MY BAUNI', d:"I know tu bauni nhi h but me toh fir bhi kahunga"},
+  {t:'MY NOOR SE BHARA TAARA', d:"Tu meri h bss meri or kisi ki nhi Samjhiiiiiiiii?😡😡"},
+  {t:'MY DETECTIVE KUCHUPUCHU', d:"Repost dekhke madam jii sab bata deti hain meri detective kuchupuchu"},
 ];
-
-const memories = Array.from({length:8},(_,i)=>({   // replace fields; add img:'assets/photos/x.jpg'
-  img:'', date:'[DATE]', title:'[TITLE '+(i+1)+']', caption:'[CAPTION]', story:'[STORY]'
-}));
 
 const whyLines = [
   ["I don't know."],["Why do I love you?"],
@@ -30,23 +23,25 @@ const whyLines = [
 
 const SECRET = { question:'I love you', right:'Exactly detective kuchupuchu.', wrong:'Bhag bkl galat h.' };
 const eggs = [  // hidden objects: where (section id), position, message
-  {ch:'★', sec:'home',   x:'12%', y:'22%', msg:'You found a star. Noor se bhara taara, obviously.'},
-  {ch:'♡', sec:'story',  x:'88%', y:'12%', msg:'[SECRET NOTE #2]'},
-  {ch:'☾', sec:'memes',  x:'92%', y:'85%', msg:'[SECRET NOTE #3]'},
-  {ch:'👺', sec:'old',    x:'4%',  y:'90%', msg:'Goblin was here. Bhadwa approves.'},
-  {ch:'BKL',sec:'final',  x:'6%',  y:'12%', msg:'BKL. Yes. You. Hi.'},
+  {ch:'★', sec:'home',   x:'12%', y:'22%', msg:'Milgya meri mumma ji ko ek star, but aap toh khud ek star ho bacchu'},
+  {ch:'♡', sec:'story',  x:'88%', y:'12%', msg:'Happy Birthday meri kuchupuchu mumma jii i love you sooo much'},
+  {ch:'☾', sec:'memes',  x:'92%', y:'85%', msg:'Tadban tadban... Tadap-tadap ke maara! Le let ke maara, khade hoke maara, let ke maara, saare maara... Mujhse taraan jaran maaraan taraan karan, Billion-trillion dollars!'},
+  {ch:'👺', sec:'old',    x:'4%',  y:'90%', msg:'Goblin was here, Your Raja beta approves. Hehehehw '},
+  {ch:'BKL',sec:'final',  x:'6%',  y:'12%', msg:'BKL hnn tu hi h meri kuchupuchu mumma jii Happy birthday again '},
 ];
-const FINAL_SURPRISE = '[YOUR FINAL SECRET MESSAGE GOES HERE]';
+const FINAL_SURPRISE = 'Meri mumma jiii yrr i love you sooo muchhh merko or kuch ni pata bss itna pata h ki aapse pyar krta hu mumma ji mere saath rehna humesha pilijjj haina humesha saath rahenge or me aapko khub pareshan krunga hehehehw Kyuki yrr mumma ji, I LOVE YOU SOOOOOO MUCHHHHH MERI MUMMAAAAA JIII I LOVE YOUUUUUUUUUUUUUUUUUUUUUU MERI KUCHUPUCHU MUMMA';
 // Mini-games (optional, not wired yet): quiz / memory / hearts / choose-one
 // Quiz format: {q, o:[options], a:indexOfCorrect}
 const quizzes = {
-  knowUs:[{q:'What was the first message that i sent you?',o:['Yoo, You Aditi?',"Hello, are you Sarah's frnd","Hiii, You must be Sarah's frnd"],a:2},{q:'[QUESTION 2]',o:['[A]','[B]','[C]'],a:1},{q:'[QUESTION 3]',o:['[A]','[B]','[C]'],a:2}],
-  memory:[{q:'[MEMORY QUESTION 1]',o:['[A]','[B]','[C]'],a:0},{q:'[MEMORY QUESTION 2]',o:['[A]','[B]','[C]'],a:1}],
+  knowUs:[{q:'What was the first message that i sent you?',o:['Yoo, You Aditi?',"Hello, are you Sarah's frnd","Hiii, You must be Sarah's frnd"],a:2},{q:'What is officially the absolute best part of my day?',o:['Seeing you smile',"You giving me pucchi's",'A&B'],a:2}  /* CONFIRM correct answer */,{q:'If scientists discovered a new star today, what should they name it?',o:['A dih ti','Nebula','Proxima'],a:0}  /* CONFIRM correct answer */],
+  memory:[{q:'When did you follow me for the first time?',o:['25th june 2026','24th june 2026','26th june 2026'],a:0},{q:'When we were discussing our relationship start date, one was 6/7/26 what was the other one?',o:['9/11/2026','11/9/2026','14/9/2026'],a:0}  /* CONFIRM correct answer */],
   hearts:5,  // how many hidden hearts to scatter across the site
-  chooseOne:[{a:'[OPTION A]',b:'[OPTION B]',reply:'[YOUR REACTION]'},{a:'[OPTION A]',b:'[OPTION B]',reply:'[YOUR REACTION]'}]
+  chooseOne:[
+    {a:'Shift to Korea',b:'Shift to New zealand',ra:'Merko NZ jaana h yrr mumma',rb:'Good Choice hehehehw'},
+    {a:'Cheat on me to make my life longer',b:"Don't cheat but i will live lesser",ra:'Badtameez',rb:'Good choice kuch bhi hojaye mumma yr bss cheat na krna plzz, saari galtiya maaf kr dunga me bss cheating ko chhodke'}]
 };
 const SECRET_SITE_URL = 'https://faiz666666.github.io/Letter-for-Bauni/Bday/Secret/'; // opens in a new tab after the right answer
-const GAME_WIN = 'Okay detective, you really do know us.';
+const GAME_WIN = 'Okay detective kuchupuchu, you really do know us.';
 // =====================================
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -85,11 +80,6 @@ function init(){
   // Cards
   $('#cards').innerHTML=reasons.map(r=>`<button class="card" aria-expanded="false"><b>${r.t}</b><p>${r.d}</p></button>`).join('');
   $$('.card').forEach(c=>c.onclick=()=>{const o=c.classList.toggle('open');c.setAttribute('aria-expanded',o)});
-  // Memories
-  $('#polaroids').innerHTML=memories.map((o,i)=>`<button class="pol" data-i="${i}" aria-label="Open memory: ${o.title}"><div class="ph">${o.img?`<img loading="lazy" src="${o.img}" alt="${o.title}" style="width:100%;height:100%;object-fit:cover">`:'[PHOTO]'}</div><p class="hand">${o.date}</p></button>`).join('');
-  $$('.pol').forEach(p=>p.onclick=()=>{const o=memories[p.dataset.i];
-    $('#mmImg').innerHTML=o.img?`<img src="${o.img}" alt="${o.title}" style="width:100%">`:'[PHOTO]';
-    $('#mmDate').textContent=o.date;$('#mmTitle').textContent=o.title;$('#mmCap').textContent=o.caption;$('#mmStory').textContent=o.story;$('#memModal').hidden=false;$('#memModal .x').focus()});
   $$('[data-close]').forEach(x=>x.onclick=()=>x.closest('[role=dialog]').hidden=true);
   addEventListener('keydown',e=>{if(e.key==='Escape')$$('[role=dialog]').forEach(d=>d.hidden=true)});
   // Why: slow reveal
@@ -103,6 +93,10 @@ function init(){
   // Easter eggs
   eggs.forEach(g=>{const s=document.getElementById(g.sec);if(!s)return;const b=document.createElement('button');b.className='egg';b.textContent=g.ch;b.setAttribute('aria-label','A hidden thing');b.style.left=g.x;b.style.top=g.y;
     b.onclick=e=>{burst(e);toast(g.msg);b.style.opacity=.15};s.append(b)});
+  // Reels: full-screen button + only one reel plays at a time
+  $$('.reel .fs').forEach(btn=>btn.onclick=()=>{const v=btn.parentNode.querySelector('video');
+    const f=v.requestFullscreen||v.webkitRequestFullscreen||v.webkitEnterFullscreen; if(f){const r=f.call(v); if(r&&r.catch)r.catch(()=>{});}});
+  $$('.reel video').forEach(v=>v.addEventListener('play',()=>$$('.reel video').forEach(o=>{if(o!==v)o.pause()})));
   // Final
   $('#last').onclick=e=>{burst(e);$('#lastMsg').textContent=FINAL_SURPRISE;e.target.hidden=true};
 
@@ -115,7 +109,7 @@ function init(){
       $$('.opt').forEach(b=>b.onclick=()=>{ if(+b.dataset.k===q.a){s++;b.textContent+=' ✓'}else{b.textContent+=' ✗'} $$('.opt').forEach(x=>x.disabled=true); setTimeout(()=>{i++;step()},700)}); }; step(); }
   function choose(list){ let i=0; const step=()=>{ if(i>=list.length){open('<h3>Chosen.</h3><p>Good choices.</p>');return;} const c=list[i];
       open(`<h3>Choose one.</h3><button class="btn opt" data-k="a">${c.a}</button><button class="btn opt" data-k="b">${c.b}</button>`);
-      $$('.opt').forEach(b=>b.onclick=()=>{open(`<p class="hand">${c.reply}</p>`);setTimeout(()=>{i++;step()},1400)}); }; step(); }
+      $$('.opt').forEach(b=>b.onclick=()=>{open(`<p class="hand">${c['r'+b.dataset.k]||c.reply||''}</p>`);setTimeout(()=>{i++;step()},1400)}); }; step(); }
   let found=0, planted=false;
   function hearts(){ const n=quizzes.hearts; if(!planted){ planted=true; const secs=$$('#site section'); for(let k=0;k<n;k++){ const s=secs[Math.floor(Math.random()*secs.length)],b=document.createElement('button');
       b.className='egg heart';b.textContent='♡';b.setAttribute('aria-label','Hidden heart');b.style.left=(8+Math.random()*84)+'%';b.style.top=(8+Math.random()*84)+'%';
