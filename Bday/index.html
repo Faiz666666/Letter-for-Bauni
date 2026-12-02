@@ -6,6 +6,89 @@
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300;1,500&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css"></head>
 <body>
+  
+<div id="password-screen">
+  <div class="password-box">
+    <h2>🔒 Private Website</h2>
+    <p>My fvrt nickname that you gave me?</p>
+
+    <input
+      type="password"
+      id="site-password"
+      placeholder="Enter password"
+    />
+
+    <button onclick="unlockSite()">Unlock</button>
+
+    <p id="password-error"></p>
+  </div>
+</div>
+
+<style>
+  #password-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    background: #101014;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-family: Arial, sans-serif;
+  }
+
+  .password-box {
+    text-align: center;
+    padding: 35px;
+    background: #1c1c24;
+    border-radius: 15px;
+    width: 85%;
+    max-width: 350px;
+  }
+
+  .password-box input {
+    padding: 12px;
+    width: 90%;
+    margin: 15px 0;
+    border-radius: 7px;
+    border: none;
+  }
+
+  .password-box button {
+    padding: 12px 25px;
+    background: #7c3aed;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+  }
+
+  #password-error {
+    color: #ff5555;
+  }
+</style>
+
+<script>
+  const WEBSITE_PASSWORD = "Mera raja beta";
+
+  function unlockSite() {
+    const entered =
+      document.getElementById("site-password").value;
+
+    if (entered === WEBSITE_PASSWORD) {
+      sessionStorage.setItem("site_unlocked", "true");
+      document.getElementById("password-screen").remove();
+    } else {
+      document.getElementById("password-error").textContent =
+        "Ye h mera fvrt? 😡😡";
+    }
+  }
+
+  if (sessionStorage.getItem("site_unlocked") === "true") {
+    document.getElementById("password-screen").remove();
+  }
+</script>
+
 <div class="grain" aria-hidden="true"></div>
 <canvas id="stars" aria-hidden="true"></canvas>
 
